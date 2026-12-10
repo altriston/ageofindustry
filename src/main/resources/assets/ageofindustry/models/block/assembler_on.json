@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "ageofindustry:block/assembler_top",
+    "front": "ageofindustry:block/assembler_front_on",
+    "side": "ageofindustry:block/assembler_side"
+  }
+}

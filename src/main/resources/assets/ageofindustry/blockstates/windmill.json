@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ageofindustry:block/windmill"
+    },
+    "facing=east": {
+      "model": "ageofindustry:block/windmill",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ageofindustry:block/windmill",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ageofindustry:block/windmill",
+      "y": 270
+    }
+  }
+}

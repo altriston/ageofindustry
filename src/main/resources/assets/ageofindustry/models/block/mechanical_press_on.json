@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "ageofindustry:block/mechanical_press_top",
+    "front": "ageofindustry:block/mechanical_press_front_on",
+    "side": "ageofindustry:block/mechanical_press_side"
+  }
+}

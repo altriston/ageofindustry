@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "ageofindustry:machine_casing",
+    "ageofindustry:crusher",
+    "ageofindustry:mechanical_press",
+    "ageofindustry:alloy_furnace",
+    "ageofindustry:industrial_grinder",
+    "ageofindustry:assembler",
+    "ageofindustry:shaft",
+    "ageofindustry:gearbox",
+    "ageofindustry:steam_boiler",
+    "ageofindustry:steam_pipe",
+    "ageofindustry:steam_engine"
+  ]
+}
