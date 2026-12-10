@@ -1,0 +1,13 @@
+{
+  "type": "ageofindustry:pressing",
+  "ingredients": [
+    {
+      "item": "ageofindustry:copper_plate"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:copper_wire",
+    "count": 3
+  },
+  "time": 60
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PGP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "ageofindustry:iron_plate"
+    },
+    "G": {
+      "item": "ageofindustry:gear"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:machine_casing",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "ageofindustry:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:gravel"
+    }
+  ],
+  "result": {
+    "id": "minecraft:sand",
+    "count": 1
+  },
+  "time": 80
+}

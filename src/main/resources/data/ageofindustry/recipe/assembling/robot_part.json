@@ -1,0 +1,20 @@
+{
+  "type": "ageofindustry:assembling",
+  "ingredients": [
+    {
+      "item": "ageofindustry:mechanical_part",
+      "count": 2
+    },
+    {
+      "item": "ageofindustry:electrical_component"
+    },
+    {
+      "item": "ageofindustry:steel_ingot"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:robot_part",
+    "count": 1
+  },
+  "time": 240
+}

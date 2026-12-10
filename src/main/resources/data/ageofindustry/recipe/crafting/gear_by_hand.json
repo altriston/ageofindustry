@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "P P",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "ageofindustry:iron_plate"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:gear",
+    "count": 1
+  }
+}

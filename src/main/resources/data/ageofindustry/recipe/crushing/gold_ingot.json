@@ -1,0 +1,13 @@
+{
+  "type": "ageofindustry:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:gold_dust",
+    "count": 1
+  },
+  "time": 100
+}

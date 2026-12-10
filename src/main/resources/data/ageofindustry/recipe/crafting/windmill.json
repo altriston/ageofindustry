@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WPW",
+    "PGP",
+    "WPW"
+  ],
+  "key": {
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "P": {
+      "item": "ageofindustry:iron_plate"
+    },
+    "G": {
+      "item": "ageofindustry:gear"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:windmill",
+    "count": 1
+  }
+}

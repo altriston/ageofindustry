@@ -1,0 +1,13 @@
+{
+  "type": "ageofindustry:grinding",
+  "ingredients": [
+    {
+      "item": "minecraft:raw_iron"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:iron_dust",
+    "count": 2
+  },
+  "time": 80
+}

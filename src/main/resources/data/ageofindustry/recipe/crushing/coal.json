@@ -1,0 +1,13 @@
+{
+  "type": "ageofindustry:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:coal_dust",
+    "count": 2
+  },
+  "time": 100
+}

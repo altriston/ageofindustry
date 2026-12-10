@@ -1,0 +1,13 @@
+{
+  "type": "ageofindustry:grinding",
+  "ingredients": [
+    {
+      "item": "minecraft:quartz"
+    }
+  ],
+  "result": {
+    "id": "minecraft:sand",
+    "count": 2
+  },
+  "time": 100
+}

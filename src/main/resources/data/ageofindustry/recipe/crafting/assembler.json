@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GHG",
+    "PCP",
+    "WWW"
+  ],
+  "key": {
+    "G": {
+      "item": "ageofindustry:gear"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "P": {
+      "item": "ageofindustry:iron_plate"
+    },
+    "C": {
+      "item": "ageofindustry:machine_casing"
+    },
+    "W": {
+      "item": "ageofindustry:copper_wire"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:assembler",
+    "count": 1
+  }
+}

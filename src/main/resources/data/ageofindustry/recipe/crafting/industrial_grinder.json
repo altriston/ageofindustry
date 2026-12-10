@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GKG",
+    "PCP",
+    "SSS"
+  ],
+  "key": {
+    "G": {
+      "item": "ageofindustry:gear"
+    },
+    "K": {
+      "item": "minecraft:grindstone"
+    },
+    "P": {
+      "item": "ageofindustry:iron_plate"
+    },
+    "C": {
+      "item": "ageofindustry:machine_casing"
+    },
+    "S": {
+      "item": "ageofindustry:steel_ingot"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:industrial_grinder",
+    "count": 1
+  }
+}

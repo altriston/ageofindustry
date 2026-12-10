@@ -1,0 +1,17 @@
+{
+  "type": "ageofindustry:assembling",
+  "ingredients": [
+    {
+      "item": "ageofindustry:gear",
+      "count": 2
+    },
+    {
+      "item": "ageofindustry:iron_plate"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:mechanical_part",
+    "count": 1
+  },
+  "time": 120
+}

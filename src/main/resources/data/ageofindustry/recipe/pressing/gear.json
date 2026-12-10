@@ -1,0 +1,14 @@
+{
+  "type": "ageofindustry:pressing",
+  "ingredients": [
+    {
+      "item": "ageofindustry:iron_plate",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:gear",
+    "count": 1
+  },
+  "time": 80
+}

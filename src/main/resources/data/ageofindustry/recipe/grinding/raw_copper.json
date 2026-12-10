@@ -1,0 +1,13 @@
+{
+  "type": "ageofindustry:grinding",
+  "ingredients": [
+    {
+      "item": "minecraft:raw_copper"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:copper_dust",
+    "count": 2
+  },
+  "time": 80
+}

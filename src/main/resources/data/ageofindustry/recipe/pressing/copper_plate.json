@@ -1,0 +1,13 @@
+{
+  "type": "ageofindustry:pressing",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_ingot"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:copper_plate",
+    "count": 1
+  },
+  "time": 60
+}

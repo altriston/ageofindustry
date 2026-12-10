@@ -1,0 +1,13 @@
+{
+  "type": "ageofindustry:grinding",
+  "ingredients": [
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:coal_dust",
+    "count": 2
+  },
+  "time": 80
+}

@@ -1,0 +1,13 @@
+{
+  "type": "ageofindustry:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_ore"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:copper_dust",
+    "count": 2
+  },
+  "time": 140
+}

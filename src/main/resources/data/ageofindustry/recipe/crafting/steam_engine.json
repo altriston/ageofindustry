@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PQP",
+    "KCK",
+    "GGG"
+  ],
+  "key": {
+    "P": {
+      "item": "ageofindustry:iron_plate"
+    },
+    "Q": {
+      "item": "minecraft:piston"
+    },
+    "K": {
+      "item": "ageofindustry:copper_plate"
+    },
+    "C": {
+      "item": "ageofindustry:machine_casing"
+    },
+    "G": {
+      "item": "ageofindustry:gear"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:steam_engine",
+    "count": 1
+  }
+}

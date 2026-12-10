@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PKP",
+    "KCK",
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "item": "ageofindustry:iron_plate"
+    },
+    "K": {
+      "item": "ageofindustry:copper_plate"
+    },
+    "C": {
+      "item": "ageofindustry:machine_casing"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:steam_boiler",
+    "count": 1
+  }
+}

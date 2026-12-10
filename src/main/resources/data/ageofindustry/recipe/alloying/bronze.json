@@ -1,0 +1,17 @@
+{
+  "type": "ageofindustry:alloying",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 3
+    },
+    {
+      "item": "ageofindustry:iron_dust"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:bronze_ingot",
+    "count": 3
+  },
+  "time": 200
+}

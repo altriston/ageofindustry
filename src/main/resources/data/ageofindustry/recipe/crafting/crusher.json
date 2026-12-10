@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GFG",
+    "PCP",
+    "PPP"
+  ],
+  "key": {
+    "G": {
+      "item": "ageofindustry:gear"
+    },
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "P": {
+      "item": "ageofindustry:iron_plate"
+    },
+    "C": {
+      "item": "ageofindustry:machine_casing"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:crusher",
+    "count": 1
+  }
+}

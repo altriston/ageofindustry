@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PKP",
+    "GCG",
+    "PPP"
+  ],
+  "key": {
+    "K": {
+      "item": "minecraft:piston"
+    },
+    "G": {
+      "item": "ageofindustry:gear"
+    },
+    "P": {
+      "item": "ageofindustry:iron_plate"
+    },
+    "C": {
+      "item": "ageofindustry:machine_casing"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:mechanical_press",
+    "count": 1
+  }
+}

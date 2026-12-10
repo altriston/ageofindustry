@@ -1,0 +1,20 @@
+{
+  "type": "ageofindustry:assembling",
+  "ingredients": [
+    {
+      "item": "ageofindustry:copper_wire",
+      "count": 3
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "ageofindustry:iron_plate"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:electrical_component",
+    "count": 1
+  },
+  "time": 160
+}
