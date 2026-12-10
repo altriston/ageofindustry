@@ -20,5 +20,5 @@ public class ModAttachments {
 
     /** Per-player set of completed quest ids (plus the internal marker "_book" once the guide was given). */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<String>>> QUESTS = TYPES.register("quests",
-            () -> AttachmentType.<Set<String>>builder(HashSet::new).serialize(STRING_SET).copyOnDeath().build());
+            () -> AttachmentType.<Set<String>>builder(() -> new HashSet<>()).serialize(STRING_SET).copyOnDeath().build());
 }
