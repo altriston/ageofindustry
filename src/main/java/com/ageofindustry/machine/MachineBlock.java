@@ -99,7 +99,6 @@ public class MachineBlock extends BaseEntityBlock implements MechanicalNode {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof MachineBlockEntity be) {
             Containers.dropContents(level, pos, be.asContainer());
-            level.updateNeighbourForOutputSignals(pos, this);
         }
         super.onRemove(state, level, pos, newState, moved);
     }
