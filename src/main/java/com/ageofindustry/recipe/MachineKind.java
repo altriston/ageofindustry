@@ -10,7 +10,7 @@ public final class MachineKind {
     public DeferredHolder<RecipeType<?>, RecipeType<MachineRecipe>> type;
     public DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MachineRecipe>> serializer;
 
-    MachineKind(String name) {
+    public MachineKind(String name) {
         this.name = name;
     }
 }
