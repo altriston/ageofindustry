@@ -2,8 +2,8 @@ package com.ageofindustry.registry;
 
 import com.ageofindustry.AgeOfIndustry;
 import com.ageofindustry.machine.MachineBlockEntity;
-import com.ageofindustry.steam.SteamBoilerBlockEntity;
-import com.ageofindustry.steam.SteamEngineBlockEntity;
+import com.ageofindustry.mill.HandPressBlockEntity;
+import com.ageofindustry.mill.MillBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -19,9 +19,11 @@ public class ModBlockEntities {
             () -> BlockEntityType.Builder.of(MachineBlockEntity::new,
                     ModBlocks.MACHINES.stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamBoilerBlockEntity>> STEAM_BOILER = TYPES.register("steam_boiler",
-            () -> BlockEntityType.Builder.of(SteamBoilerBlockEntity::new, ModBlocks.STEAM_BOILER.get()).build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamEngineBlockEntity>> STEAM_ENGINE = TYPES.register("steam_engine",
-            () -> BlockEntityType.Builder.of(SteamEngineBlockEntity::new, ModBlocks.STEAM_ENGINE.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MillBlockEntity>> MILL = TYPES.register("mill",
+            () -> BlockEntityType.Builder.of(MillBlockEntity::new, ModBlocks.MILL.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HandPressBlockEntity>> HAND_PRESS = TYPES.register("hand_press",
+            () -> BlockEntityType.Builder.of(HandPressBlockEntity::new, ModBlocks.HAND_PRESS.get()).build(null));
 }

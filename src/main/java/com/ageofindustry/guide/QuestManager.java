@@ -39,7 +39,7 @@ public final class QuestManager {
     public static void checkInventory(ServerPlayer player) {
         Set<String> done = data(player);
         boolean changed = false;
-        for (GuideContent.Quest q : GuideContent.allQuests()) {
+        for (GuideContent.Entry q : GuideContent.allQuests()) {
             if (done.contains(q.id())) continue;
             Item item = q.item();
             if (item != null && hasItem(player, item)) {
@@ -54,7 +54,7 @@ public final class QuestManager {
     public static void checkStack(ServerPlayer player, ItemStack stack) {
         Set<String> done = data(player);
         boolean changed = false;
-        for (GuideContent.Quest q : GuideContent.allQuests()) {
+        for (GuideContent.Entry q : GuideContent.allQuests()) {
             if (done.contains(q.id())) continue;
             Item item = q.item();
             if (item != null && stack.is(item)) {
@@ -71,10 +71,11 @@ public final class QuestManager {
         return false;
     }
 
-    private static void complete(ServerPlayer player, GuideContent.Quest q) {
+    private static void complete(ServerPlayer player, GuideContent.Entry q) {
         data(player).add(q.id());
-        player.sendSystemMessage(Component.translatable("quest.ageofindustry.complete",
-                Component.translatable("quest.ageofindustry." + q.id() + ".title")));
+        Item item = q.item();
+        Component name = item == null ? Component.literal(q.id()) : new ItemStack(item).getHoverName();
+        player.sendSystemMessage(Component.translatable("quest.ageofindustry.complete", name));
         player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.5f, 1.2f);
     }
 

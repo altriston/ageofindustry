@@ -9,7 +9,7 @@ public interface MechanicalNode {
     enum Kind {
         /** Shafts, gearboxes: pass power between neighbours. */
         CONDUCTOR,
-        /** Windmill, water wheel, steam engine: produce power. */
+        /** Windmill, water wheel: produce power. */
         SOURCE,
         /** Machines: consume power. */
         CONSUMER

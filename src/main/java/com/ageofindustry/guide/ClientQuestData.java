@@ -19,7 +19,13 @@ public final class ClientQuestData {
 
     public static int count(GuideContent.Chapter chapter) {
         int n = 0;
-        for (GuideContent.Quest q : chapter.quests()) if (DONE.contains(q.id())) n++;
+        for (GuideContent.Entry en : chapter.entries()) if (en.isQuest() && DONE.contains(en.id())) n++;
+        return n;
+    }
+
+    public static int total(GuideContent.Chapter chapter) {
+        int n = 0;
+        for (GuideContent.Entry en : chapter.entries()) if (en.isQuest()) n++;
         return n;
     }
 

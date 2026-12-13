@@ -8,11 +8,11 @@ import java.util.Map;
 public class ModMachines {
     public static final Map<String, MachineSpec> BY_ID = new LinkedHashMap<>();
 
-    public static final MachineSpec CRUSHER = add(new MachineSpec("crusher", ModRecipes.CRUSHING, 1, 1, 2));
-    public static final MachineSpec MECHANICAL_PRESS = add(new MachineSpec("mechanical_press", ModRecipes.PRESSING, 1, 1, 2));
-    public static final MachineSpec ALLOY_FURNACE = add(new MachineSpec("alloy_furnace", ModRecipes.ALLOYING, 3, 1, 2));
-    public static final MachineSpec INDUSTRIAL_GRINDER = add(new MachineSpec("industrial_grinder", ModRecipes.GRINDING, 1, 1, 3));
-    public static final MachineSpec ASSEMBLER = add(new MachineSpec("assembler", ModRecipes.ASSEMBLING, 3, 1, 3));
+    // Early Dawn: burns fuel
+    public static final MachineSpec FORGE = add(new MachineSpec("forge", ModRecipes.ALLOYING, 3, 1, 0, true));
+    // Mechanical Age: needs mechanical power
+    public static final MachineSpec CRUSHER = add(new MachineSpec("crusher", ModRecipes.CRUSHING, 1, 1, 2, false));
+    public static final MachineSpec MECHANICAL_PRESS = add(new MachineSpec("mechanical_press", ModRecipes.PRESSING, 1, 1, 2, false));
 
     private static MachineSpec add(MachineSpec spec) {
         BY_ID.put(spec.id(), spec);

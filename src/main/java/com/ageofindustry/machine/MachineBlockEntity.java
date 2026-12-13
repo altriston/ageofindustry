@@ -18,6 +18,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,7 +31,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Generic recipe machine. Slots [0, inputs) are inputs, [inputs, inputs+outputs) are outputs.
+ * Generic recipe machine. Slots: [0, inputs) inputs, [inputs, inputs+outputs) outputs and, for fuel machines,
+ * one fuel slot at the end. Machines run either on mechanical power (spec.fuel == false) or on burning fuel.
  * The recipe lookup is cached and re-done only when the inventory changes.
  */
 public class MachineBlockEntity extends BlockEntity implements MenuProvider {
@@ -50,6 +52,10 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
     private int supply;
     private int demandTotal;
 
+    // fuel state (saved)
+    private int burn;
+    private int burnTotal;
+
     public final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
@@ -57,7 +63,9 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
                 case 0 -> progress;
                 case 1 -> maxProgress;
                 case 2 -> supply;
-                default -> demandTotal;
+                case 3 -> demandTotal;
+                case 4 -> burn;
+                default -> burnTotal;
             };
         }
 
@@ -67,33 +75,43 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
                 case 0 -> progress = value;
                 case 1 -> maxProgress = value;
                 case 2 -> supply = value;
-                default -> demandTotal = value;
+                case 3 -> demandTotal = value;
+                case 4 -> burn = value;
+                default -> burnTotal = value;
             }
         }
 
         @Override
-        public int getCount() { return 4; }
+        public int getCount() { return 6; }
     };
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.MACHINE.get(), pos, state);
         this.spec = ((MachineBlock) state.getBlock()).spec();
-        this.items = new ItemStackHandler(spec.inputs() + spec.outputs()) {
+        this.items = new ItemStackHandler(spec.inputs() + spec.outputs() + (spec.fuel() ? 1 : 0)) {
             @Override
             protected void onContentsChanged(int slot) {
                 recheck = true;
                 setChanged();
             }
+
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) {
+                if (spec.fuel() && slot == fuelSlot()) return stack.getBurnTime(RecipeType.SMELTING) > 0;
+                return slot < spec.inputs();
+            }
         };
         this.io = new IOHandler();
     }
+
+    public int fuelSlot() { return spec.inputs() + spec.outputs(); }
 
     public ItemStackHandler items() { return items; }
 
     public IItemHandler io() { return io; }
 
-    /** Mechanical power this machine asks from its network right now (0 when idle). */
-    public int currentDemand() { return wantsPower ? spec.power() : 0; }
+    /** Mechanical power this machine asks from its network right now (0 when idle or fuel-fired). */
+    public int currentDemand() { return wantsPower && !spec.fuel() ? spec.power() : 0; }
 
     private void updatePower(Level level) {
         MechanicalNetwork.Result r = MechanicalNetwork.scan(level, worldPosition, currentDemand());
@@ -120,13 +138,22 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
         }
 
         wantsPower = cached != null && canOutput(cached.value());
-        if (!powerKnown || Math.floorMod(level.getGameTime() + worldPosition.asLong(), 10L) == 0) {
-            updatePower(level);
+
+        boolean canRun;
+        if (spec.fuel()) {
+            if (wantsPower && burn <= 0) consumeFuel();
+            canRun = wantsPower && burn > 0;
+            if (canRun) burn--;
+        } else {
+            if (!powerKnown || Math.floorMod(level.getGameTime() + worldPosition.asLong(), 10L) == 0) {
+                updatePower(level);
+            }
+            canRun = wantsPower && powered;
         }
 
         boolean working = false;
         if (wantsPower) {
-            if (powered) {
+            if (canRun) {
                 MachineRecipe r = cached.value();
                 maxProgress = r.time();
                 progress++;
@@ -137,15 +164,31 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
                 }
                 setChanged();
             }
-            // without power the progress is simply held
+            // without power or fuel the progress is simply held
         } else if (progress != 0) {
             progress = Math.max(0, progress - 2); // cools down slowly when there is nothing to do
             setChanged();
         }
 
-        if (state.getValue(MachineBlock.LIT) != working) {
-            level.setBlock(pos, state.setValue(MachineBlock.LIT, working), 3);
+        boolean lit = working || (spec.fuel() && burn > 0 && wantsPower);
+        if (state.getValue(MachineBlock.LIT) != lit) {
+            level.setBlock(pos, state.setValue(MachineBlock.LIT, lit), 3);
         }
+    }
+
+    private void consumeFuel() {
+        ItemStack fuel = items.getStackInSlot(fuelSlot());
+        int time = fuel.isEmpty() ? 0 : fuel.getBurnTime(RecipeType.SMELTING);
+        if (time <= 0) return;
+        burn = time;
+        burnTotal = time;
+        ItemStack remainder = fuel.getCraftingRemainingItem();
+        if (fuel.getCount() == 1) {
+            items.setStackInSlot(fuelSlot(), remainder);
+        } else {
+            items.extractItem(fuelSlot(), 1, false);
+        }
+        setChanged();
     }
 
     private MachineRecipeInput makeInput() {
@@ -169,7 +212,7 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     private ItemStack insertIntoOutputs(ItemStack stack, boolean simulate) {
-        for (int s = spec.inputs(); s < items.getSlots() && !stack.isEmpty(); s++) {
+        for (int s = spec.inputs(); s < spec.inputs() + spec.outputs() && !stack.isEmpty(); s++) {
             stack = items.insertItem(s, stack, simulate);
         }
         return stack;
@@ -181,6 +224,8 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
         super.saveAdditional(tag, registries);
         tag.put("inventory", items.serializeNBT(registries));
         tag.putInt("progress", progress);
+        tag.putInt("burn", burn);
+        tag.putInt("burnTotal", burnTotal);
     }
 
     @Override
@@ -188,6 +233,8 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
         super.loadAdditional(tag, registries);
         items.deserializeNBT(registries, tag.getCompound("inventory"));
         progress = tag.getInt("progress");
+        burn = tag.getInt("burn");
+        burnTotal = tag.getInt("burnTotal");
         recheck = true;
     }
 
@@ -209,27 +256,29 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
         return new MachineMenu(id, inv, this, data);
     }
 
-    /** What hoppers and pipes see: insert into inputs only, extract from outputs only. */
+    /** What hoppers and pipes see: insert into inputs (and fuel), extract from outputs only. */
     private class IOHandler implements IItemHandler {
+        private boolean isOutput(int slot) { return slot >= spec.inputs() && slot < spec.inputs() + spec.outputs(); }
+
         @Override public int getSlots() { return items.getSlots(); }
 
         @Override public ItemStack getStackInSlot(int slot) { return items.getStackInSlot(slot); }
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return slot < spec.inputs() ? items.insertItem(slot, stack, simulate) : stack;
+            return isOutput(slot) ? stack : items.insertItem(slot, stack, simulate);
         }
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return slot >= spec.inputs() ? items.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
+            return isOutput(slot) ? items.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
         }
 
         @Override public int getSlotLimit(int slot) { return items.getSlotLimit(slot); }
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return slot < spec.inputs() && items.isItemValid(slot, stack);
+            return !isOutput(slot) && items.isItemValid(slot, stack);
         }
     }
 }

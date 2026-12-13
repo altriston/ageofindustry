@@ -28,11 +28,20 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         g.blit(TEXTURE, leftPos + 84, topPos + 35, 176, 18, 24, 17);
         int w = menu.progress() * 24 / menu.maxProgress();
         if (w > 0) g.blit(TEXTURE, leftPos + 84, topPos + 35, 200, 18, w, 17);
+        if (menu.be.spec.fuel()) {
+            // burn bar to the right of the fuel slot
+            int bx = leftPos + 86, by = topPos + 62, bw = 40, bh = 6;
+            g.fill(bx - 1, by - 1, bx + bw + 1, by + bh + 1, 0xFF373737);
+            g.fill(bx, by, bx + bw, by + bh, 0xFF8B8B8B);
+            int fill = menu.burn() > 0 ? bw * menu.burn() / menu.burnTotal() : 0;
+            if (fill > 0) g.fill(bx, by, bx + fill, by + bh, 0xFFFF8A1F);
+        }
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         super.renderLabels(g, mouseX, mouseY);
+        if (menu.be.spec.fuel()) return;
         int supply = menu.supply(), demand = menu.demand();
         Component text;
         int color;
