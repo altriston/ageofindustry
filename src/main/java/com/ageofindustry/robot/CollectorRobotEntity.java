@@ -1,5 +1,6 @@
 package com.ageofindustry.robot;
 
+import net.minecraft.world.inventory.MenuType;
 import com.ageofindustry.registry.ModItems;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
