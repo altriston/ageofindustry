@@ -8,6 +8,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.inventory.MenuType;
 
 /** Walks after its owner and carries his things in a 9-slot backpack. */
 public class MechanicalHelperEntity extends RobotEntity {
@@ -22,6 +23,6 @@ public class MechanicalHelperEntity extends RobotEntity {
 
     @Override
     protected AbstractContainerMenu createMenu(int id, Inventory inv) {
-        return ChestMenu.oneRow(id, inv, inventory);
+        return new ChestMenu(MenuType.GENERIC_9x1, id, inv, inventory, 1);
     }
 }
