@@ -30,7 +30,7 @@ public class CollectorRobotEntity extends RobotEntity {
 
     @Override
     protected AbstractContainerMenu createMenu(int id, Inventory inv) {
-        return ChestMenu.twoRows(id, inv, inventory);
+        return new ChestMenu(MenuType.GENERIC_9x2, id, inv, inventory, 2);
     }
 
     /** True if at least part of the stack fits into the storage. */
