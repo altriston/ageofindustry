@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DMD",
+    "MTM",
+    "SSS"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "M": {
+      "item": "ageofindustry:mechanical_part"
+    },
+    "T": {
+      "item": "ageofindustry:modular_table"
+    },
+    "S": {
+      "item": "ageofindustry:steel_ingot"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:modular_table_mk2",
+    "count": 1
+  }
+}

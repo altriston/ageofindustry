@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PBP",
+    "BEB",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "item": "ageofindustry:iron_plate"
+    },
+    "B": {
+      "item": "ageofindustry:bronze_ingot"
+    },
+    "E": {
+      "item": "ageofindustry:electrical_component"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:module_core",
+    "count": 1
+  }
+}

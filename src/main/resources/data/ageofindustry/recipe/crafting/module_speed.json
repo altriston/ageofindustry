@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ageofindustry:module_core"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "ageofindustry:gear"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:module_speed",
+    "count": 1
+  }
+}

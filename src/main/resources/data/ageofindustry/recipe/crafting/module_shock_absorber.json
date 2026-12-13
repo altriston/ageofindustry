@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ageofindustry:module_core"
+    },
+    {
+      "item": "minecraft:slime_block"
+    },
+    {
+      "item": "ageofindustry:steel_ingot"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:module_shock_absorber",
+    "count": 1
+  }
+}

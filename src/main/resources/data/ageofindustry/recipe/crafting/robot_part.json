@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ageofindustry:mechanical_part"
+    },
+    {
+      "item": "ageofindustry:mechanical_part"
+    },
+    {
+      "item": "ageofindustry:electrical_component"
+    },
+    {
+      "item": "ageofindustry:steel_ingot"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:robot_part",
+    "count": 1
+  }
+}

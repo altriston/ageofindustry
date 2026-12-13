@@ -1,0 +1,13 @@
+{
+  "type": "ageofindustry:alloying",
+  "ingredients": [
+    {
+      "item": "ageofindustry:iron_dust"
+    }
+  ],
+  "result": {
+    "id": "minecraft:iron_ingot",
+    "count": 1
+  },
+  "time": 100
+}

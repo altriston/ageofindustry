@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ageofindustry:copper_wire"
+    },
+    {
+      "item": "ageofindustry:copper_wire"
+    },
+    {
+      "item": "ageofindustry:copper_wire"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "ageofindustry:iron_plate"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:electrical_component",
+    "count": 1
+  }
+}

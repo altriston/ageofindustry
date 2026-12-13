@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ageofindustry:module_core"
+    },
+    {
+      "item": "ageofindustry:steel_ingot"
+    },
+    {
+      "item": "ageofindustry:steel_ingot"
+    },
+    {
+      "item": "ageofindustry:gear"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:module_tree_feller",
+    "count": 1
+  }
+}

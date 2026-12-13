@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SBS",
+    "PWP",
+    "PPP"
+  ],
+  "key": {
+    "S": {
+      "item": "ageofindustry:steel_ingot"
+    },
+    "B": {
+      "item": "ageofindustry:bronze_ingot"
+    },
+    "P": {
+      "item": "ageofindustry:iron_plate"
+    },
+    "W": {
+      "item": "minecraft:crafting_table"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:modular_table",
+    "count": 1
+  }
+}

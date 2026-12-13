@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BFB",
+    "PPP"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "P": {
+      "item": "ageofindustry:iron_plate"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:forge",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ageofindustry:gear"
+    },
+    {
+      "item": "ageofindustry:gear"
+    },
+    {
+      "item": "ageofindustry:iron_plate"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:mechanical_part",
+    "count": 1
+  }
+}

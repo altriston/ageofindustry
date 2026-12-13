@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ageofindustry:module_core"
+    },
+    {
+      "item": "minecraft:elytra"
+    },
+    {
+      "item": "ageofindustry:mechanical_part"
+    },
+    {
+      "item": "ageofindustry:electrical_component"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:module_elytra",
+    "count": 1
+  }
+}

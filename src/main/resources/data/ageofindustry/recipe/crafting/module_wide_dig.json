@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ageofindustry:module_core"
+    },
+    {
+      "item": "ageofindustry:gear"
+    },
+    {
+      "item": "ageofindustry:gear"
+    },
+    {
+      "item": "minecraft:piston"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:module_wide_dig",
+    "count": 1
+  }
+}

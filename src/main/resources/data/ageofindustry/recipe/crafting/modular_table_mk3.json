@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NRN",
+    "ETE",
+    "SSS"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "R": {
+      "item": "ageofindustry:robot_part"
+    },
+    "E": {
+      "item": "ageofindustry:electrical_component"
+    },
+    "T": {
+      "item": "ageofindustry:modular_table_mk2"
+    },
+    "S": {
+      "item": "ageofindustry:steel_ingot"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:modular_table_mk3",
+    "count": 1
+  }
+}

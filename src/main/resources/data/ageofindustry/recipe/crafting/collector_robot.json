@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IHI",
+    "RCR",
+    "GGG"
+  ],
+  "key": {
+    "I": {
+      "item": "ageofindustry:iron_plate"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "R": {
+      "item": "ageofindustry:robot_part"
+    },
+    "C": {
+      "item": "ageofindustry:machine_casing"
+    },
+    "G": {
+      "item": "ageofindustry:gear"
+    }
+  },
+  "result": {
+    "id": "ageofindustry:collector_robot",
+    "count": 1
+  }
+}
