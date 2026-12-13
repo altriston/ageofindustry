@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "ageofindustry:water_wheel",
-    "ageofindustry:windmill"
+    "ageofindustry:windmill",
+    "ageofindustry:mill",
+    "ageofindustry:hand_press"
   ]
 }

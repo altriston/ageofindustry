@@ -1,0 +1,13 @@
+{
+  "type": "ageofindustry:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:torchflower_seeds"
+    }
+  ],
+  "result": {
+    "id": "minecraft:bone_meal",
+    "count": 1
+  },
+  "time": 4
+}

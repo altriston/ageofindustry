@@ -1,0 +1,13 @@
+{
+  "type": "ageofindustry:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate_iron_ore"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:iron_dust",
+    "count": 1
+  },
+  "time": 12
+}

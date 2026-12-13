@@ -4,13 +4,11 @@
     "ageofindustry:machine_casing",
     "ageofindustry:crusher",
     "ageofindustry:mechanical_press",
-    "ageofindustry:alloy_furnace",
-    "ageofindustry:industrial_grinder",
-    "ageofindustry:assembler",
+    "ageofindustry:forge",
     "ageofindustry:shaft",
     "ageofindustry:gearbox",
-    "ageofindustry:steam_boiler",
-    "ageofindustry:steam_pipe",
-    "ageofindustry:steam_engine"
+    "ageofindustry:modular_table",
+    "ageofindustry:modular_table_mk2",
+    "ageofindustry:modular_table_mk3"
   ]
 }

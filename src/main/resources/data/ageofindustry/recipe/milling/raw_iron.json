@@ -1,0 +1,13 @@
+{
+  "type": "ageofindustry:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:raw_iron"
+    }
+  ],
+  "result": {
+    "id": "ageofindustry:iron_dust",
+    "count": 1
+  },
+  "time": 12
+}
